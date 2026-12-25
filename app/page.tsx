@@ -33,8 +33,8 @@ export default function Home() {
       timer = setTimeout(() => {
         setDisplayText(fullText.slice(0, displayText.length - 1));
       }, 45);
-    } else if (isDeleting && displayText.length === 0) {
-      setIsDeleting(false);
+    } else {
+      timer = setTimeout(() => setIsDeleting(false), 45);
     }
     return () => clearTimeout(timer);
   }, [displayText, isDeleting]);
@@ -127,7 +127,7 @@ export default function Home() {
           title: "Lite Banka – Secure Web Banking",
           desc: "Katmanlı web bankacılığı prototipi. Postman ve Burp Suite ile IDOR, SQLi ve transfer bypass dahil 11 kritik güvenlik zafiyeti analiz edilip backend katmanında çözümlendi.",
           techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          link: "https://github.com/Yagmurerol/Lite-Banka"
+          link: "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
         }
       ]
     },
@@ -217,7 +217,7 @@ export default function Home() {
           title: "Lite Banka – Secure Web Banking",
           desc: "Layered banking prototype where 11 real-world web vulnerabilities were simulated, tested with Burp Suite, and resolved at the backend level.",
           techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          link: "https://github.com/Yagmurerol/Lite-Banka"
+          link: "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
         }
       ]
     }
