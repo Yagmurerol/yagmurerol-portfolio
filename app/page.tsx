@@ -33,8 +33,8 @@ export default function Home() {
       timer = setTimeout(() => {
         setDisplayText(fullText.slice(0, displayText.length - 1));
       }, 45);
-    } else if (isDeleting && displayText.length === 0) {
-      setIsDeleting(false);
+    } else {
+      timer = setTimeout(() => setIsDeleting(false), 45);
     }
     return () => clearTimeout(timer);
   }, [displayText, isDeleting]);
