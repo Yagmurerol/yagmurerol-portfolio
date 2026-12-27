@@ -260,8 +260,8 @@
       },
       {
         "id": "lojistik",
-        "name": "Lojistik Firması Web Sitesi",
-        "subtitle": "",
+        "name": "Lojistik Firması",
+        "subtitle": "Dört Dilli Kurumsal Web Sitesi",
         "desc": "Uluslararası taşımacılık yapan bir firma için dört dilli kurumsal site. Palet yerleşim hesabı, güzergâh haritası, sefer planlayıcı ve WhatsApp'a hazır mesaj gönderen teklif formu içerir.",
         "techs": [
           "HTML5",
@@ -277,8 +277,8 @@
       },
       {
         "id": "sinema",
-        "name": "Sinema Rezervasyon Sistemi",
-        "subtitle": "",
+        "name": "Sinema Rezervasyon",
+        "subtitle": "Masaüstü Uygulaması",
         "desc": "Film ve seans yönetimi, koltuk seçimi ve rezervasyon takibi yapan masaüstü uygulaması. Müşteri ve yönetici için ayrı ekranlar içerir.",
         "techs": [
           "C#",
@@ -558,8 +558,8 @@
       },
       {
         "id": "lojistik",
-        "name": "Logistics Company Website",
-        "subtitle": "",
+        "name": "Logistics Company",
+        "subtitle": "Corporate Website in Four Languages",
         "desc": "Corporate site in four languages for an international freight company. Features a pallet space calculator, route map, departure planner and a quote form that prepares a WhatsApp message.",
         "techs": [
           "HTML5",
@@ -575,8 +575,8 @@
       },
       {
         "id": "sinema",
-        "name": "Cinema Reservation System",
-        "subtitle": "",
+        "name": "Cinema Reservation",
+        "subtitle": "Desktop Application",
         "desc": "Desktop application for managing movies and screenings, choosing seats and tracking reservations, with separate customer and admin screens.",
         "techs": [
           "C#",

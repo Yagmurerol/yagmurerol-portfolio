@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, Clock, Lock } from "lucide-react";
+import ProjectArt from "./art";
 import type { Area, Project } from "./content";
 
 type Labels = {
@@ -10,8 +10,6 @@ type Labels = {
   areas: Record<"all" | Area, string>;
   privateRepo: string;
   upcoming: string;
-  aiAlt: string;
-  memoryAlt: string[];
 };
 
 function Links({ project, labels }: { project: Project; labels: Labels }) {
@@ -34,24 +32,6 @@ function Links({ project, labels }: { project: Project; labels: Labels }) {
   );
 }
 
-function Picture({ id, labels }: { id: string; labels: Labels }) {
-  if (id === "aiguard")
-    return (
-      <div className="shot">
-        <Image src="/projeler/ai-guard.webp" alt={labels.aiAlt} width={1200} height={750} sizes="(max-width: 800px) 92vw, 560px" />
-      </div>
-    );
-  if (id === "memory")
-    return (
-      <div className="phones">
-        {["anilar", "detay", "harita"].map((n, i) => (
-          <Image key={n} src={`/projeler/memory-lane-${n}.webp`} alt={labels.memoryAlt[i]} width={450} height={917} sizes="190px" />
-        ))}
-      </div>
-    );
-  return null;
-}
-
 export default function Projects({ projects, labels, counts }: { projects: Project[]; labels: Labels; counts: string[] }) {
   const [area, setArea] = useState<"all" | Area>("all");
   const shown = projects.filter((p) => area === "all" || p.areas.includes(area));
@@ -68,19 +48,20 @@ export default function Projects({ projects, labels, counts }: { projects: Proje
       <p className="sr-only" aria-live="polite">{counts[shown.length]}</p>
       <div className="projects">
         {shown.map((p) => (
-          <article key={p.id} className={`project project-${p.id}`}>
-            <div className="project-head">
-              <h3>{p.name}</h3>
-              {p.subtitle && <p>{p.subtitle}</p>}
+          <article key={p.id} className="project">
+            <div className="picture">
+              <svg className="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M100 6 28 46M100 6l72 40" /><circle cx="100" cy="6" r="5" /></svg>
+              <div className="frame"><ProjectArt id={p.id} /></div>
             </div>
-            <div className="project-main">
+            <div className="caption">
+              <h3>{p.name}</h3>
+              {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
               <p>{p.desc}</p>
               <ul className="techs">
                 {p.techs.map((tech) => <li key={tech}>{tech}</li>)}
               </ul>
               <Links project={p} labels={labels} />
             </div>
-            <Picture id={p.id} labels={labels} />
           </article>
         ))}
       </div>

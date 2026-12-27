@@ -55,7 +55,8 @@ export default function Portfolio({ lang }: { lang: Lang }) {
       </header>
 
       <main id="main">
-        <section className="hero wrap">
+        <section className="hero-wall">
+          <div className="hero wrap">
           <div className="hero-text">
             <h1><span>{t.hello}</span> Yağmur Erol</h1>
             <p className="role">{t.role}</p>
@@ -80,21 +81,22 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             </figcaption>
             </figure>
           </div>
+          </div>
         </section>
 
         <AccessDemo lang={lang} />
 
-        <section id="projects" className="wrap section">
+        <section id="projects" className="gallery"><div className="wrap section">
           <h2>{t.projects}</h2>
           <p className="lead">{t.projectsLead}</p>
           <Projects
             projects={t.projectList}
-            labels={{ filterLabel: t.filterLabel, areas: t.areas, privateRepo: t.privateRepo, upcoming: t.upcoming, aiAlt: t.aiAlt, memoryAlt: t.memoryAlt }}
+            labels={{ filterLabel: t.filterLabel, areas: t.areas, privateRepo: t.privateRepo, upcoming: t.upcoming }}
             counts={Array.from({ length: t.projectList.length + 1 }, (_, n) => t.count(n))}
           />
-        </section>
+        </div></section>
 
-        <section id="experience" className="band">
+        <section id="experience">
           <div className="wrap section">
             <h2>{t.experience}</h2>
             <ol className="jobs">
@@ -119,7 +121,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="skills" className="wrap section">
+        <section id="skills" className="gallery"><div className="wrap section">
           <h2>{t.skills}</h2>
           <div className="skills">
             {t.skillGroups.map(([name, items]) => (
@@ -129,7 +131,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
-        </section>
+        </div></section>
 
         <section id="about" className="wrap section about">
           <h2>{t.about}</h2>
