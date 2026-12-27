@@ -9,12 +9,17 @@ import {
   ArrowRight,
   Menu,
   X,
-  Layers
+  Layers,
+  Lock
 } from 'lucide-react';
 
 export default function Home() {
   const [lang, setLang] = useState<'tr' | 'en'>('tr');
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // Typewriter text
   const fullText = 'const developer = "Yağmur Erol";';
@@ -56,7 +61,7 @@ export default function Home() {
       sendMail: "E-posta Gönder",
       viewProfile: "Profili Ziyaret Et",
       viewProjects: "Projeleri Gör",
-      viewRepo: "Repoyu Gör",
+      privateRepo: "Kaynak kodu gizli",
       eduTitle: "Eğitim ve Sertifika Programları",
       eduBadge: "Eğitim & Sertifikalar",
       menuItems: ["Hakkımda", "Teknolojiler", "Deneyim", "Projeler", "İletişim"],
@@ -102,32 +107,67 @@ export default function Home() {
       ],
       projects: [
         {
-          tag: "C# & .NET Mimarisi",
-          title: "HeyDOU – School Campus Website",
-          desc: "Üniversite öğrencilerinin akademik ve sosyal ihtiyaçlarını tek merkezde toplayan web tabanlı dijital asistan. Akademik takvim filtreleme, duyuru, yemekhane ve oylama servisleri içerir.",
-          techs: ["C#", ".NET Web API", "RESTful API", "SQL Server", "HTML/JS"],
-          link: "https://github.com/Yagmurerol/Heydou_kamp-s"
+          tag: "Android & Spring Boot",
+          title: "Memory Lane – Dijital Anı Defteri",
+          desc: "Anıları fotoğraf, duygu ve konumla saklayan Android uygulaması ve REST API. Zaman çizelgesi, harita, takvim ve Türkçe arama içerir; her hesap yalnızca kendi verisini görür. Dört kişilik ekiple, kod incelemesi ve CI süreciyle geliştirildi.",
+          techs: ["Java", "Android", "Spring Boot", "PostgreSQL", "Flyway", "CI"],
+          links: []
+        },
+        {
+          tag: "Kurumsal Web Sitesi",
+          title: "Lojistik Firması Web Sitesi",
+          desc: "Uluslararası taşımacılık yapan bir firma için dört dilli kurumsal site. Palet yerleşim hesabı, güzergâh haritası, sefer planlayıcı ve WhatsApp'a hazır mesaj gönderen teklif formu içerir.",
+          techs: ["HTML5", "CSS3", "JavaScript", "Node.js", "Playwright"],
+          links: []
+        },
+        {
+          tag: ".NET Web API & AppSec",
+          title: "Lite Banka – Secure Web Banking",
+          desc: "Katmanlı web bankacılığı prototipi. Burp Suite ve Postman ile IDOR, SQLi ve transfer bypass dahil 11 kritik güvenlik açığı analiz edilip backend katmanında çözüldü. Güncel sürümde iki adımlı doğrulama, HttpOnly çerezli oturum, hesap kilidi ve günlük transfer limiti bulunur.",
+          techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
+          links: [{ label: "Açıklı Eğitim Sürümü", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
+        },
+        {
+          tag: "Spring Boot & Flutter",
+          title: "VetTrack – Pet Health Management",
+          desc: "Veteriner klinikleri ve evcil hayvan sahipleri için mobil ve web platformu. Ziyaret, tedavi ve aşı takibi, Firebase bildirimleri ve Gemini destekli bilgilendirme asistanı içerir. Ulutek stajında ekip çalışmasıyla geliştirildi.",
+          techs: ["Spring Boot", "Flutter", "Gemini API", "Firebase", "PostgreSQL"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/Yagmurerol/VetTrack" }]
         },
         {
           tag: "Yapay Zekâ & Sürdürülebilirlik",
           title: "EcoGrab – Food Waste Reduction Platform",
           desc: "Gıda israfını önlemeye yönelik restoran ve müşteri platformu. Google Maps lokasyon entegrasyonu, arka plan rezervasyon servisleri ve Gemini AI chatbot öneri modülü barındırır.",
-          techs: ["Flutter", ".NET Core", "PostgreSQL", "Google Maps", "Gemini AI"],
-          link: "https://github.com/Yagmurerol/food_waste_platform"
+          techs: ["Flutter", ".NET Core", "SQL Server", "Google Maps", "Gemini AI"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/Yagmurerol/food_waste_platform" }]
         },
         {
-          tag: "Spring Boot & Flutter",
-          title: "VetTrack – Pet Health Management",
-          desc: "Veteriner klinikleri ve evcil hayvan sahipleri için kapsamlı yönetim platformu. Aşı takibi, randevu otomasyonu, Firebase bildirimleri ve yapay zekâ sağlık analiz modülü barındırır.",
-          techs: ["Spring Boot", "Flutter", "Gemini API", "Firebase", "PostgreSQL"],
-          link: "https://github.com/Yagmurerol/VetTrack"
+          tag: "C# & .NET Mimarisi",
+          title: "HeyDOU – School Campus Website",
+          desc: "Üniversite öğrencilerinin akademik ve sosyal ihtiyaçlarını tek merkezde toplayan web tabanlı dijital asistan. Akademik takvim filtreleme, duyuru, yemekhane ve oylama servisleri içerir.",
+          techs: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "HTML/JS"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/Yagmurerol/Heydou_kamp-s" }]
         },
         {
-          tag: ".NET Web API & AppSec",
-          title: "Lite Banka – Secure Web Banking",
-          desc: "Katmanlı web bankacılığı prototipi. Postman ve Burp Suite ile IDOR, SQLi ve transfer bypass dahil 11 kritik güvenlik zafiyeti analiz edilip backend katmanında çözümlendi.",
-          techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          link: "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
+          tag: "Flutter & Mobil Bankacılık",
+          title: "interBank – Chatbot'lu Mobil Bankacılık",
+          desc: "Intertech stajında ekipçe geliştirilen, sohbet asistanlı mobil bankacılık uygulaması prototipi. Projede QR ile işlem akışı, QR'ın sohbet ekranına bağlanması ve oturum yönetimi üzerinde çalıştım.",
+          techs: ["Flutter", "Dart", "REST API", "QR"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/Yagmurerol/interBank" }]
+        },
+        {
+          tag: "Python & Yapay Zekâ Agent",
+          title: "Mobil Asistan Agent – Bankacılık Asistanı",
+          desc: "Mobil bankacılık sohbet asistanının arka planında çalışan çoklu agent sistemi. Intertech stajında ekipçe geliştirildi; agent yapısı, yönlendirme ve prompt tasarımı üzerinde çalıştım.",
+          techs: ["Python", "FastAPI", "LangGraph", "MCP"],
+          links: []
+        },
+        {
+          tag: "C# & Masaüstü",
+          title: "Sinema Rezervasyon Sistemi",
+          desc: "Film ve seans yönetimi, koltuk seçimi ve rezervasyon takibi yapan masaüstü uygulaması. Müşteri ve yönetici için ayrı ekranlar içerir.",
+          techs: ["C#", "Windows Forms", ".NET Framework"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/Yagmurerol/Algoritma-Analizi" }]
         }
       ]
     },
@@ -146,7 +186,7 @@ export default function Home() {
       sendMail: "Send Email",
       viewProfile: "Visit Profile",
       viewProjects: "View Projects",
-      viewRepo: "View Repository",
+      privateRepo: "Private source code",
       eduTitle: "Education & Certifications",
       eduBadge: "Education & Programs",
       menuItems: ["About", "Technologies", "Experience", "Projects", "Contact"],
@@ -192,32 +232,67 @@ export default function Home() {
       ],
       projects: [
         {
-          tag: "C# & .NET Architecture",
-          title: "HeyDOU – School Campus Website",
-          desc: "Web-based campus digital assistant centralizing academic calendar filtering, internship postings, cafeteria schedules, and student voting modules.",
-          techs: ["C#", ".NET Web API", "RESTful API", "SQL Server", "HTML/JS"],
-          link: "https://github.com/Yagmurerol/Heydou_kamp-s"
+          tag: "Android & Spring Boot",
+          title: "Memory Lane – Digital Memory Journal",
+          desc: "Android app and REST API for keeping memories with photos, moods and locations. Includes a timeline, map, calendar and search, with each account limited to its own data. Built by a team of four using code reviews and CI.",
+          techs: ["Java", "Android", "Spring Boot", "PostgreSQL", "Flyway", "CI"],
+          links: []
+        },
+        {
+          tag: "Corporate Website",
+          title: "Logistics Company Website",
+          desc: "Corporate site in four languages for an international freight company. Features a pallet space calculator, route map, departure planner and a quote form that prepares a WhatsApp message.",
+          techs: ["HTML5", "CSS3", "JavaScript", "Node.js", "Playwright"],
+          links: []
+        },
+        {
+          tag: ".NET Web API & AppSec",
+          title: "Lite Banka – Secure Web Banking",
+          desc: "Layered web banking prototype. 11 critical vulnerabilities, including IDOR, SQLi and transfer bypass, were analysed with Burp Suite and Postman and fixed in the backend. The current version has two-factor authentication, HttpOnly cookie sessions, account lockout and daily transfer limits.",
+          techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
+          links: [{ label: "Vulnerable Training Version", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
+        },
+        {
+          tag: "Spring Boot & Flutter",
+          title: "VetTrack – Pet Health Management",
+          desc: "Mobile and web platform for veterinary clinics and pet owners. Covers visit, treatment and vaccination tracking, Firebase notifications and a Gemini-based information assistant. Built as a team during the Ulutek internship.",
+          techs: ["Spring Boot", "Flutter", "Gemini API", "Firebase", "PostgreSQL"],
+          links: [{ label: "View Repository", url: "https://github.com/Yagmurerol/VetTrack" }]
         },
         {
           tag: "AI & Sustainability",
           title: "EcoGrab – Food Waste Reduction Platform",
           desc: "Food waste reduction platform connecting restaurants with consumers. Features Google Maps location discovery, background reservation tasks, and a Gemini AI chatbot.",
-          techs: ["Flutter", ".NET Core", "PostgreSQL", "Google Maps", "Gemini AI"],
-          link: "https://github.com/Yagmurerol/food_waste_platform"
+          techs: ["Flutter", ".NET Core", "SQL Server", "Google Maps", "Gemini AI"],
+          links: [{ label: "View Repository", url: "https://github.com/Yagmurerol/food_waste_platform" }]
         },
         {
-          tag: "Spring Boot & Flutter",
-          title: "VetTrack – Pet Health Management",
-          desc: "Comprehensive veterinary clinic management platform with appointment scheduling, vaccination tracking, Firebase notifications, and Gemini AI health insights.",
-          techs: ["Spring Boot", "Flutter", "Gemini API", "Firebase", "PostgreSQL"],
-          link: "https://github.com/Yagmurerol/VetTrack"
+          tag: "C# & .NET Architecture",
+          title: "HeyDOU – School Campus Website",
+          desc: "Web-based campus digital assistant centralizing academic calendar filtering, announcements, cafeteria schedules, and student voting modules.",
+          techs: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "HTML/JS"],
+          links: [{ label: "View Repository", url: "https://github.com/Yagmurerol/Heydou_kamp-s" }]
         },
         {
-          tag: ".NET Web API & AppSec",
-          title: "Lite Banka – Secure Web Banking",
-          desc: "Layered banking prototype where 11 real-world web vulnerabilities were simulated, tested with Burp Suite, and resolved at the backend level.",
-          techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          link: "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
+          tag: "Flutter & Mobile Banking",
+          title: "interBank – Mobile Banking with Chatbot",
+          desc: "Mobile banking app prototype with a chat assistant, built as a team during the Intertech internship. I worked on the QR transaction flow, its integration with the chat screen, and session management.",
+          techs: ["Flutter", "Dart", "REST API", "QR"],
+          links: [{ label: "View Repository", url: "https://github.com/Yagmurerol/interBank" }]
+        },
+        {
+          tag: "Python & AI Agents",
+          title: "Mobile Assistant Agent – Banking Assistant",
+          desc: "Multi-agent system behind a mobile banking chat assistant. Built as a team during the Intertech internship; I worked on the agent structure, routing and prompt design.",
+          techs: ["Python", "FastAPI", "LangGraph", "MCP"],
+          links: []
+        },
+        {
+          tag: "C# & Desktop",
+          title: "Cinema Reservation System",
+          desc: "Desktop application for managing movies and screenings, choosing seats and tracking reservations, with separate customer and admin screens.",
+          techs: ["C#", "Windows Forms", ".NET Framework"],
+          links: [{ label: "View Repository", url: "https://github.com/Yagmurerol/Algoritma-Analizi" }]
         }
       ]
     }
@@ -316,7 +391,7 @@ export default function Home() {
     {/* İç Dikdörtgen Fotoğraf Çerçevesi */}
     <div className="w-full h-80 rounded-xl bg-[#6E7C69] border-2 border-[#8C9A87] overflow-hidden relative shadow-inner">
       <img 
-        src="/profile.jpeg" 
+        src="/profile.jpg" 
         alt="Yağmur Erol" 
         className="w-full h-full object-cover object-top relative z-10"
         style={{
@@ -449,7 +524,7 @@ export default function Home() {
             </h3>
             <div className="flex flex-wrap gap-2">
               {[
-                "Burp Suite", "OWASP Top 10", "IDOR / SQLi / XSS Analizi", 
+                "Burp Suite", "OWASP Top 10", lang === 'tr' ? "IDOR / SQLi / XSS Analizi" : "IDOR / SQLi / XSS Analysis", 
                 "Postman API Testing", "Network Defense", "Threat Analysis", 
                 "SOC / SIEM Fundamentals", "Input Validation & Verification"
               ].map((item, idx) => (
@@ -469,7 +544,7 @@ export default function Home() {
                 "Microsoft SQL Server", "PostgreSQL", "SQL", 
                 "Firebase (App Distribution & Cloud Messaging)", 
                 "Google Gemini AI API", "Google Maps API", 
-                "Git & GitHub", "Linux (Ubuntu/Debian)", "Docker / Kubernetes (k8s) Temelleri", "Sentry"
+                "Git & GitHub", "Linux (Ubuntu/Debian)", lang === 'tr' ? "Docker / Kubernetes (k8s) Temelleri" : "Docker / Kubernetes (k8s) Basics", "Sentry"
               ].map((item, idx) => (
                 <span key={idx} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#6E7C69] text-[#FBF9F5] border border-[#8C9A87]">
                   {item}
@@ -523,7 +598,7 @@ export default function Home() {
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#E5EBE2] mt-4">
               <li className="flex items-center gap-2.5">
                 <span className="text-[#FBF9F5] font-bold">•</span>
-                <span><strong>Doğuş Üniversitesi</strong> — Software Engineering (2023 – Present)</span>
+                <span><strong>{lang === 'tr' ? 'Doğuş Üniversitesi' : 'Doğuş University'}</strong> — {lang === 'tr' ? 'Yazılım Mühendisliği (2023 – devam ediyor)' : 'Software Engineering (2023 – Present)'}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="text-[#FBF9F5] font-bold">•</span>
@@ -571,14 +646,25 @@ export default function Home() {
                 ))}
               </div>
 
-              <a 
-                href={proj.link} 
-                target="_blank" 
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5EBE2] hover:text-[#FBF9F5] transition"
-              >
-                {t.viewRepo} <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              {proj.links.length > 0 ? (
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {proj.links.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E5EBE2] hover:text-[#FBF9F5] transition"
+                    >
+                      {l.label} <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E5EBE2]">
+                  <Lock className="w-3.5 h-3.5" /> {t.privateRepo}
+                </span>
+              )}
             </div>
           ))}
         </div>
