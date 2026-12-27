@@ -94,7 +94,6 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             {t.aboutText.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="facts">
-            <svg className="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M100 6 28 46M100 6l72 40" /><circle cx="100" cy="6" r="5" /></svg>
             <dl>
               <div>
                 <dt><GraduationCap size={20} aria-hidden="true" /> {t.facts.education}</dt>
@@ -142,8 +141,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               ))}
             </ol>
             <h3 className="sub">{t.programs}</h3>
-            <div className="line">
-              <svg className="line-rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" /></svg>
+            <div className="programs">
               <ul>
                 {t.programList.map(([icon, name, role, date]) => {
                   const Icon = programIcons[icon as keyof typeof programIcons];

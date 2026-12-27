@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowUpRight, Clock, Lock } from "lucide-react";
-import ProjectArt from "./art";
 import type { Area, Project } from "./content";
 
 type Labels = {
@@ -49,10 +48,6 @@ export default function Projects({ projects, labels, counts }: { projects: Proje
       <div className="projects">
         {shown.map((p) => (
           <article key={p.id} className="project">
-            <div className="picture">
-              <svg className="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M100 6 28 46M100 6l72 40" /><circle cx="100" cy="6" r="5" /></svg>
-              <div className="frame"><ProjectArt id={p.id} /></div>
-            </div>
             <div className="caption">
               <h3>{p.name}</h3>
               {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
