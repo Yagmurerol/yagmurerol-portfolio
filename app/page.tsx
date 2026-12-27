@@ -10,7 +10,8 @@ import {
   Menu,
   X,
   Layers,
-  Lock
+  Lock,
+  Clock
 } from 'lucide-react';
 
 export default function Home() {
@@ -62,6 +63,7 @@ export default function Home() {
       viewProfile: "Profili Ziyaret Et",
       viewProjects: "Projeleri Gör",
       privateRepo: "Kaynak kodu gizli",
+      upcomingRepo: "Yakında",
       eduTitle: "Eğitim ve Sertifika Programları",
       eduBadge: "Eğitim & Sertifikalar",
       menuItems: ["Hakkımda", "Teknolojiler", "Deneyim", "Projeler", "İletişim"],
@@ -106,6 +108,14 @@ export default function Home() {
         }
       ],
       projects: [
+        {
+          tag: "API Güvenliği",
+          title: "Radde – REST API Yetki Testi Aracı",
+          desc: "REST API'lerdeki yetki açıklarını otomatik arayan güvenlik testi aracı. Kullanıcının erişmemesi gereken kayıt ve işlemlere ulaşıp ulaşamadığını, iş akışının adımlarını da hesaba katarak denetler (OWASP BOLA ve BFLA). Ayşe Nur Kendirci ile iki kişilik ekip projesi.",
+          techs: ["Python", "FastAPI", "OpenAPI", "pytest", "React", "Docker"],
+          upcoming: true,
+          links: []
+        },
         {
           tag: "Siber Güvenlik & Yapay Zekâ",
           title: "AI-Guard – Çevrim İçi Sınav Güvenliği",
@@ -194,6 +204,7 @@ export default function Home() {
       viewProfile: "Visit Profile",
       viewProjects: "View Projects",
       privateRepo: "Private source code",
+      upcomingRepo: "Coming soon",
       eduTitle: "Education & Certifications",
       eduBadge: "Education & Programs",
       menuItems: ["About", "Technologies", "Experience", "Projects", "Contact"],
@@ -238,6 +249,14 @@ export default function Home() {
         }
       ],
       projects: [
+        {
+          tag: "API Security",
+          title: "Radde – REST API Authorization Testing Tool",
+          desc: "Security testing tool that automatically looks for authorization flaws in REST APIs. It checks whether users can reach records and actions they should not, taking workflow steps into account (OWASP BOLA and BFLA). A two-person project with Ayşe Nur Kendirci.",
+          techs: ["Python", "FastAPI", "OpenAPI", "pytest", "React", "Docker"],
+          upcoming: true,
+          links: []
+        },
         {
           tag: "Cybersecurity & AI",
           title: "AI-Guard – Online Exam Security",
@@ -676,7 +695,7 @@ export default function Home() {
                 </div>
               ) : (
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#E5EBE2]">
-                  <Lock className="w-3.5 h-3.5" /> {t.privateRepo}
+                  {proj.upcoming ? <Clock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />} {proj.upcoming ? t.upcomingRepo : t.privateRepo}
                 </span>
               )}
             </div>
