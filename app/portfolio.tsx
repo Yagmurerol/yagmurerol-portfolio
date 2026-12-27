@@ -141,7 +141,8 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               ))}
             </ol>
             <h3 className="sub">{t.programs}</h3>
-            <div className="programs">
+            <div className="line">
+              <svg className="line-rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" /></svg>
               <ul>
                 {t.programList.map(([icon, name, role, date]) => {
                   const Icon = programIcons[icon as keyof typeof programIcons];
