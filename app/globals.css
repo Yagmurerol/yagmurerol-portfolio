@@ -93,14 +93,19 @@ main{overflow-x:clip}
 .filters button{min-height:2.75rem;padding:.4rem .9rem;border:0;background:none;border-radius:.4rem;color:var(--muted)}
 .filters button:hover{background:var(--panel)}
 .filters button[aria-pressed="true"]{background:var(--strong);color:var(--on-strong);font-weight:600}
-.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:1.75rem;margin-top:1.5rem}
-.project{grid-column:span 2;display:flex;padding:.75rem;background:#7d8b78;border:1px solid #6e7c69;border-radius:1rem;box-shadow:0 .9rem 1.4rem -.9rem #1d2a2066}
-.project:nth-child(-n+2){grid-column:span 3}
-.caption{flex:1;display:flex;flex-direction:column;padding:1.6rem 1.5rem 1.4rem;background:var(--card);border-radius:.5rem}
+.projects{display:grid;gap:1.5rem;margin-top:1.5rem}
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);padding:.75rem;background:#7d8b78;color:#10180f;border:1px solid #6e7c69;border-radius:1rem;box-shadow:0 .9rem 1.4rem -.9rem #1d2a2066}
+.project-head{display:flex;align-items:center;gap:1.4rem;padding:1.25rem 1.5rem 1.25rem 1rem}
+.project h3{font:700 clamp(1.6rem,2.5vw,2.1rem)/1.15 var(--display)}
+.subtitle{margin-top:.3rem;line-height:1.4}
+.kind{width:fit-content;margin-top:.8rem;padding:.2rem .75rem;border-radius:1rem;background:#dfe9da;color:#1d2a20;font-size:.95rem;font-weight:500}
+.sticker{flex:none;display:grid;place-items:center;width:5.25rem;height:5.25rem;border:.35rem solid #fff;border-radius:1.6rem;background:#2f6173;color:#fff;rotate:-7deg;box-shadow:0 .35rem .6rem -.15rem #10180f80}
+.project:nth-child(3n+2) .sticker{background:#a34a33;rotate:6deg;border-radius:50%}
+.project:nth-child(3n) .sticker{background:#d9c69c;color:#24352a;rotate:-4deg;border-radius:1.6rem 1.6rem .5rem 1.6rem}
+.project:hover .sticker{animation:wiggle .9s ease-in-out}
+@keyframes wiggle{20%{transform:rotate(-12deg) scale(1.1)}40%{transform:rotate(10deg) scale(1.1)}60%{transform:rotate(-7deg) scale(1.06)}80%{transform:rotate(4deg)}}
+.caption{display:flex;flex-direction:column;padding:1.6rem 1.75rem 1.4rem;background:var(--card);color:var(--ink);border-radius:.5rem}
 .caption .project-links,.caption .project-status{margin-top:auto;padding-top:1.1rem}
-.project h3{font:700 1.7rem/1.2 var(--display)}
-.project:nth-child(-n+2) h3{font-size:clamp(1.9rem,3.2vw,2.4rem)}
-.subtitle{color:var(--muted);font-weight:600;margin:.15rem 0 .7rem}
 .techs{display:flex;flex-wrap:wrap;gap:.3rem .5rem;margin-top:1rem}
 .techs li{font-size:.95rem;padding:.1rem .6rem;border-radius:.25rem;background:var(--panel)}
 .project-links,.project-status{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:1rem}
@@ -160,12 +165,12 @@ main{overflow-x:clip}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:4rem;color:#cbd7c7}
 
 @media (max-width:76rem){.hanger{--swing:.35}}
-@media (max-width:60rem){.desktop-nav{display:none}.header-tools{margin-left:auto}.mobile-menu{display:block}.project,.project:nth-child(-n+2){grid-column:span 3}}
+@media (max-width:60rem){.desktop-nav{display:none}.header-tools{margin-left:auto}.mobile-menu{display:block}}
 @media (max-width:50rem){.skills>div{grid-template-columns:1fr;padding:1.25rem 1.1rem}
 .line-rope{display:none}.line ul{grid-template-columns:1fr 1fr;gap:2.25rem 1rem}.line li:nth-child(n){margin-top:0}
 .hero{grid-template-columns:1fr;padding-block:2.25rem 3rem;gap:2rem}.hanger{--swing:.65;order:-1;width:15rem;margin:-2.25rem auto 0}.portrait img{height:15.5rem}
 .demo{padding-block:3rem}.demo-grid,.jobs>li,.about{grid-template-columns:minmax(0,1fr)}
-.hero-wall::before{inset:0 0 auto 0;height:26rem}.projects{gap:1.25rem}.project,.project:nth-child(-n+2){grid-column:1/-1}.jobs{padding-left:2.5rem}.jobs>li::before{left:-2.05rem}
+.hero-wall::before{inset:0 0 auto 0;height:26rem}.projects{gap:1.25rem}.project{grid-template-columns:minmax(0,1fr)}.project-head{padding:1rem .75rem 1.4rem;gap:1.1rem}.sticker{width:4.5rem;height:4.5rem}.caption{padding:1.3rem 1.2rem}.jobs{padding-left:2.5rem}.jobs>li::before{left:-2.05rem}
 .section{padding-block:3.5rem}}
 @media (max-width:30rem){.facts dl>div{grid-template-columns:1fr}.brand{font-size:.95rem}.header-row{gap:.75rem}.header-tools{gap:.35rem}.demo-screen{padding:1.25rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

@@ -1,8 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Clock, Lock } from "lucide-react";
+import {
+  ArrowUpRight, Bot, Camera, Clapperboard, Clock, KeyRound, Landmark, Lock, PawPrint, QrCode, Salad, ScanEye, School, Truck,
+} from "lucide-react";
 import type { Area, Project } from "./content";
+
+const stickers = {
+  lite: Landmark, aiguard: ScanEye, memory: Camera, radde: KeyRound, vettrack: PawPrint, ecograb: Salad,
+  heydou: School, interbank: QrCode, asistan: Bot, lojistik: Truck, sinema: Clapperboard,
+};
+
+function Sticker({ id }: { id: string }) {
+  const Icon = stickers[id as keyof typeof stickers];
+  return <span className="sticker"><Icon size={40} strokeWidth={1.75} aria-hidden="true" /></span>;
+}
 
 type Labels = {
   filterLabel: string;
@@ -48,9 +60,15 @@ export default function Projects({ projects, labels, counts }: { projects: Proje
       <div className="projects">
         {shown.map((p) => (
           <article key={p.id} className="project">
+            <div className="project-head">
+              <Sticker id={p.id} />
+              <div>
+                <h3>{p.name}</h3>
+                <p className="subtitle">{p.subtitle}</p>
+                <p className="kind">{p.kind}</p>
+              </div>
+            </div>
             <div className="caption">
-              <h3>{p.name}</h3>
-              {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
               <p>{p.desc}</p>
               <ul className="techs">
                 {p.techs.map((tech) => <li key={tech}>{tech}</li>)}

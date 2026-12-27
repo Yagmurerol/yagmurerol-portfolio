@@ -6,6 +6,7 @@ export type Project = {
   id: string;
   name: string;
   subtitle: string;
+  kind: string;
   desc: string;
   techs: string[];
   areas: string[];
