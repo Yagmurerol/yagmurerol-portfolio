@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import AccessDemo from "./access-demo";
 import { getContent, type Lang } from "./content";
 import { CopyEmail, MobileMenu, SetLang, ThemeButton } from "./controls";
@@ -62,11 +62,18 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             <p className="intro">{t.intro}</p>
             <div className="actions">
               <a className="button" href="#projects">{t.seeProjects}</a>
+              <a className="button secondary" href={t.cvFile} download><Download size={16} aria-hidden="true" /> {t.cv}</a>
               <a className="button secondary" href="#contact">{t.contactMe}</a>
             </div>
             <Socials />
           </div>
-          <Image className="portrait" src="/profile.jpg" alt={t.photoAlt} width={620} height={775} sizes="(max-width: 800px) 60vw, 340px" preload />
+          <figure className="portrait">
+            <Image src="/profile.jpg" alt={t.photoAlt} width={1000} height={1333} sizes="(max-width: 800px) 256px, 288px" preload />
+            <figcaption>
+              <strong>Yağmur Erol</strong>
+              {t.role}
+            </figcaption>
+          </figure>
         </section>
 
         <AccessDemo lang={lang} />
@@ -131,6 +138,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           <a className="big-email" href={`mailto:${email}`}>{email}</a>
           <div className="actions">
             <CopyEmail email={email} labels={{ copy: t.copy, copied: t.copied, copyFailed: t.copyFailed }} />
+            <a className="button secondary" href={t.cvFile} download><Download size={16} aria-hidden="true" /> {t.cv}</a>
             <a className="button secondary" href={linkedin} target="_blank" rel="noreferrer"><BrandIcon name="linkedin" /> LinkedIn</a>
             <a className="button secondary" href={github} target="_blank" rel="noreferrer"><BrandIcon name="github" /> GitHub</a>
           </div>
