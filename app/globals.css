@@ -38,7 +38,12 @@ h1{font:700 clamp(3rem,8vw,6.25rem)/1 var(--name);letter-spacing:-.02em;margin-l
 h1 span{display:block;font:400 1.35rem/1.4 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 .75rem .15em}
 .role{font:600 clamp(1.3rem,2.6vw,1.75rem)/1.3 var(--display);margin-top:1.5rem}
 .intro{max-width:36rem;margin-top:.9rem;font-size:1.15rem;color:var(--muted)}
-.portrait{width:20rem;margin:0;padding:1rem;background:#7d8b78;border:1px solid #6e7c69;border-radius:1.5rem}
+main{overflow-x:clip}
+.hanger{width:20rem;align-self:start;margin-top:-4rem;transform-origin:50% 0;animation:swing 5.5s ease-in-out both}
+.cord{display:block;width:100%;height:auto;fill:none;stroke:#8f7a56;stroke-width:3.5;stroke-linecap:round}
+.cord circle{fill:#8f7a56;stroke:none}
+@keyframes swing{0%{rotate:calc(9deg*var(--swing,1))}14%{rotate:calc(-7deg*var(--swing,1))}29%{rotate:calc(5deg*var(--swing,1))}44%{rotate:calc(-3.4deg*var(--swing,1))}58%{rotate:calc(2.1deg*var(--swing,1))}72%{rotate:calc(-1.2deg*var(--swing,1))}86%{rotate:calc(.5deg*var(--swing,1))}100%{rotate:calc(0deg*var(--swing,1))}}
+.portrait{margin:0;padding:1rem;background:#7d8b78;border:1px solid #6e7c69;border-radius:1.5rem}
 .portrait img{width:100%;height:20rem;object-fit:cover;object-position:top;border:2px solid #8c9a87;border-radius:.75rem}
 .portrait figcaption{padding:.9rem 0 .15rem;text-align:center;color:#141d16;font-size:.95rem;line-height:1.4}
 .portrait strong{display:block;font:700 1.15rem/1.4 var(--name)}
@@ -132,9 +137,9 @@ h1 span{display:block;font:400 1.35rem/1.4 var(--body);letter-spacing:0;color:va
 
 @media (max-width:60rem){.desktop-nav{display:none}.header-tools{margin-left:auto}.mobile-menu{display:block}.skills{grid-template-columns:1fr 1fr}.skills h3{min-height:0}}
 @media (max-width:50rem){
-.hero{grid-template-columns:1fr;padding-block:2.25rem 3rem;gap:2rem}.portrait{order:-1;width:min(100%,18rem);margin-inline:auto}
+.hero{grid-template-columns:1fr;padding-block:2.25rem 3rem;gap:2rem}.hanger{--swing:.65;order:-1;width:15rem;margin:-2.25rem auto 0}.portrait img{height:15.5rem}
 .demo{padding-block:3rem}.demo-grid,.project,.project-aiguard,.project-memory,.jobs>li,.about{grid-template-columns:minmax(0,1fr)}
 .shot,.phones{grid-column:1;grid-row:auto;margin-top:1rem}.phones{gap:.6rem}
 .section{padding-block:3.5rem}.about{padding-top:0}}
 @media (max-width:30rem){.skills{grid-template-columns:1fr}.brand{font-size:.95rem}.header-row{gap:.75rem}.header-tools{gap:.35rem}.demo-screen{padding:1.25rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

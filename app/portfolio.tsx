@@ -67,13 +67,19 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             </div>
             <Socials />
           </div>
-          <figure className="portrait">
-            <Image src="/profile.jpg" alt={t.photoAlt} width={1000} height={1333} sizes="(max-width: 800px) 256px, 288px" preload />
+          <div className="hanger">
+            <svg className="cord" viewBox="0 0 320 130" aria-hidden="true">
+              <path d="M160 0V62M160 62 44 130M160 62 276 130" />
+              <circle cx="160" cy="62" r="6" />
+            </svg>
+            <figure className="portrait">
+            <Image src="/profile.jpg" alt={t.photoAlt} width={510} height={567} sizes="(max-width: 800px) 256px, 288px" preload />
             <figcaption>
               <strong>Yağmur Erol</strong>
               {t.role}
             </figcaption>
-          </figure>
+            </figure>
+          </div>
         </section>
 
         <AccessDemo lang={lang} />
