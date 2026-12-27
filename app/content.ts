@@ -42,7 +42,7 @@ const ui = {
     privateRepo: "Kaynak kodu gizli",
     upcoming: "Yakında",
     experience: "Deneyim",
-    education: "Eğitim ve sertifikalar",
+    programs: "Programlar ve topluluklar",
     skills: "Teknolojiler",
     about: "Hakkımda",
     facts: {
@@ -90,7 +90,7 @@ const ui = {
     privateRepo: "Private source code",
     upcoming: "Coming soon",
     experience: "Experience",
-    education: "Education and certifications",
+    programs: "Programs and communities",
     skills: "Technologies",
     about: "About me",
     facts: {
@@ -166,25 +166,25 @@ const skills = {
   ],
 } as Record<Lang, [string, string[]][]>;
 
-const education = {
+const programs = {
   tr: [
-    ["Doğuş Üniversitesi", "Yazılım Mühendisliği, 2023 – devam ediyor"],
-    ["Akbank Gençlik Akademisi", "Siber Güvenlik Analisti eğitimi, 2026"],
-    ["CyberRise Women 2026", "Siber güvenlik eğitimi"],
-    ["Cisco Networking Academy", "Ağ teknisyenliği ve siber güvenlik"],
-    ["SGA2 ve Linux Unhatched", "Linux temelleri, 2026"],
+    ["community", "GDG On Campus Doğuş", "Mobil Takım Üyesi", "Ocak 2026 – Ekim 2026"],
+    ["security", "Akbank Gençlik Akademisi", "Siber Güvenlik Analisti eğitimi", "Ocak 2026 – Haziran 2026"],
+    ["lock", "CyberRise Women", "Siber güvenlik eğitimi", "2026"],
+    ["network", "Cisco Networking Academy", "Ağ teknisyenliği ve siber güvenlik", ""],
+    ["terminal", "SGA2 ve Linux Unhatched", "Linux temelleri", "2026"],
   ],
   en: [
-    ["Doğuş University", "Software Engineering, 2023 – present"],
-    ["Akbank Youth Academy", "Cybersecurity Analyst Trainee, 2026"],
-    ["CyberRise Women 2026", "Cybersecurity training"],
-    ["Cisco Networking Academy", "Network Technician and CyberSec"],
-    ["SGA2 and Linux Unhatched", "Linux fundamentals, 2026"],
+    ["community", "GDG On Campus Doğuş", "Mobile Team Member", "January 2026 – October 2026"],
+    ["security", "Akbank Youth Academy", "Cybersecurity Analyst Trainee", "January 2026 – June 2026"],
+    ["lock", "CyberRise Women", "Cybersecurity training", "2026"],
+    ["network", "Cisco Networking Academy", "Network Technician and CyberSec", ""],
+    ["terminal", "SGA2 and Linux Unhatched", "Linux fundamentals", "2026"],
   ],
-} as Record<Lang, [string, string][]>;
+} as Record<Lang, [string, string, string, string][]>;
 
 export function getContent(lang: Lang) {
   const { about: aboutText, role, contactDesc, experiences, projects } = data[lang];
   return {
-    ...ui[lang], aboutText, role, contactDesc, experiences, projectList: projects as Project[], skillGroups: skills[lang], educationList: education[lang] };
+    ...ui[lang], aboutText, role, contactDesc, experiences, projectList: projects as Project[], skillGroups: skills[lang], programList: programs[lang] };
 }

@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download, GraduationCap, Languages, Mail, MapPin } from "lucide-react";
+import { Download, GraduationCap, Languages, LockKeyhole, Mail, MapPin, Network, ShieldCheck, Terminal, UsersRound } from "lucide-react";
 import AccessDemo from "./access-demo";
 import { getContent, type Lang } from "./content";
 import { CopyEmail, MobileMenu, SetLang, ThemeButton } from "./controls";
 import Projects from "./projects";
+import SectionIcon from "./section-icon";
+
+const programIcons = { community: UsersRound, security: ShieldCheck, lock: LockKeyhole, network: Network, terminal: Terminal };
 
 const email = "yagmurerol57@gmail.com";
 const github = "https://github.com/Yagmurerol";
@@ -44,7 +47,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
         <div className="wrap header-row">
           <a className="brand" href="#top">Yağmur Erol</a>
           <nav className="desktop-nav" aria-label={t.menu}>
-            {t.nav.map(([href, text]) => <a key={href} href={href}>{text}</a>)}
+            {t.nav.map(([href, text]) => <a key={href} href={href}><SectionIcon href={href} /> {text}</a>)}
           </nav>
           <div className="header-tools">
             <Link className="lang-link" href={other === "en" ? "/en" : "/"} lang={other} hrefLang={other}>{t.otherLang}</Link>
@@ -86,7 +89,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
 
         <section id="about" className="wrap section about">
           <div className="about-text">
-            <h2>{t.about}</h2>
+            <h2 className="with-icon"><SectionIcon href="#about" size={30} /> {t.about}</h2>
             {t.aboutText.map((p) => <p key={p}>{p}</p>)}
           </div>
           <div className="facts">
@@ -110,7 +113,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
         </section>
 
         <section id="skills" className="gallery"><div className="wrap section">
-          <h2>{t.skills}</h2>
+          <h2 className="with-icon"><SectionIcon href="#skills" size={30} /> {t.skills}</h2>
           <div className="skills">
             {t.skillGroups.map(([name, items]) => (
               <div key={name}>
@@ -123,7 +126,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
 
         <section id="experience">
           <div className="wrap section">
-            <h2>{t.experience}</h2>
+            <h2 className="with-icon"><SectionIcon href="#experience" size={30} /> {t.experience}</h2>
             <ol className="jobs">
               {t.experiences.map((job) => (
                 <li key={job.company}>
@@ -137,19 +140,30 @@ export default function Portfolio({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-            <h3 className="sub">{t.education}</h3>
-            <dl className="education">
-              {t.educationList.map(([name, detail]) => (
-                <div key={name}><dt>{name}</dt><dd>{detail}</dd></div>
-              ))}
-            </dl>
+            <h3 className="sub">{t.programs}</h3>
+            <div className="line">
+              <svg className="line-rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q500 84 1000 4" /></svg>
+              <ul>
+                {t.programList.map(([icon, name, role, date]) => {
+                  const Icon = programIcons[icon as keyof typeof programIcons];
+                  return (
+                    <li key={name}>
+                      <Icon size={26} aria-hidden="true" />
+                      <strong>{name}</strong>
+                      <span>{role}</span>
+                      {date && <small>{date}</small>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </section>
 
         <AccessDemo lang={lang} />
 
         <section id="projects" className="gallery"><div className="wrap section">
-          <h2>{t.projects}</h2>
+          <h2 className="with-icon"><SectionIcon href="#projects" size={30} /> {t.projects}</h2>
           <p className="lead">{t.projectsLead}</p>
           <Projects
             projects={t.projectList}
@@ -162,7 +176,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
 
       <footer id="contact" className="contact">
         <div className="wrap section">
-          <h2>{t.contact}</h2>
+          <h2 className="with-icon"><SectionIcon href="#contact" size={30} /> {t.contact}</h2>
           <p className="lead">{t.contactDesc}</p>
           <a className="big-email" href={`mailto:${email}`}>{email}</a>
           <div className="actions">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Menu, Moon, Sun } from "lucide-react";
 import type { Lang } from "./content";
+import SectionIcon from "./section-icon";
 
 export function SetLang({ lang }: { lang: Lang }) {
   useEffect(() => {
@@ -37,7 +38,7 @@ export function MobileMenu({ items, label }: { items: string[][]; label: string 
       <summary aria-label={label}><Menu size={20} aria-hidden="true" /></summary>
       <nav aria-label={label}>
         {items.map(([href, text]) => (
-          <a key={href} href={href} onClick={() => ref.current?.removeAttribute("open")}>{text}</a>
+          <a key={href} href={href} onClick={() => ref.current?.removeAttribute("open")}><SectionIcon href={href} /> {text}</a>
         ))}
       </nav>
     </details>
