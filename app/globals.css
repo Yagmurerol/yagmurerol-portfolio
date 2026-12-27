@@ -135,6 +135,7 @@ main{overflow-x:clip}
 .contact :focus-visible{outline-color:#9ccbd9}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:4rem;color:#cbd7c7}
 
+@media (max-width:76rem){.hanger{--swing:.35}}
 @media (max-width:60rem){.desktop-nav{display:none}.header-tools{margin-left:auto}.mobile-menu{display:block}.skills{grid-template-columns:1fr 1fr}.skills h3{min-height:0}}
 @media (max-width:50rem){
 .hero{grid-template-columns:1fr;padding-block:2.25rem 3rem;gap:2rem}.hanger{--swing:.65;order:-1;width:15rem;margin:-2.25rem auto 0}.portrait img{height:15.5rem}

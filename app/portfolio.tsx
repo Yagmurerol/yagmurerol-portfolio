@@ -73,7 +73,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               <circle cx="160" cy="62" r="6" />
             </svg>
             <figure className="portrait">
-            <Image src="/profile.jpg" alt={t.photoAlt} width={510} height={567} sizes="(max-width: 800px) 256px, 288px" preload />
+            <Image src="/profile.jpg" alt={t.photoAlt} width={710} height={794} sizes="(max-width: 800px) 256px, 288px" preload />
             <figcaption>
               <strong>Yağmur Erol</strong>
               {t.role}
