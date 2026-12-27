@@ -142,7 +142,7 @@ export default function Home() {
           title: "Lite Banka – Secure Web Banking",
           desc: "Katmanlı web bankacılığı prototipi. Burp Suite ve Postman ile IDOR, SQLi ve transfer bypass dahil 11 kritik güvenlik açığı analiz edilip backend katmanında çözüldü. Güncel sürümde iki adımlı doğrulama, HttpOnly çerezli oturum, hesap kilidi ve günlük transfer limiti bulunur.",
           techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          links: [{ label: "Açıklı Eğitim Sürümü", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
+          links: [{ label: "Backend", url: "https://github.com/Yagmurerol/BankLite.Api" }, { label: "Arayüz", url: "https://github.com/Yagmurerol/banklite-client" }, { label: "Açıklı Eğitim Sürümü", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
         },
         {
           tag: "Spring Boot & Flutter",
@@ -283,7 +283,7 @@ export default function Home() {
           title: "Lite Banka – Secure Web Banking",
           desc: "Layered web banking prototype. 11 critical vulnerabilities, including IDOR, SQLi and transfer bypass, were analysed with Burp Suite and Postman and fixed in the backend. The current version has two-factor authentication, HttpOnly cookie sessions, account lockout and daily transfer limits.",
           techs: [".NET Web API", "Angular", "SQL Server", "Burp Suite", "OWASP"],
-          links: [{ label: "Vulnerable Training Version", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
+          links: [{ label: "Backend", url: "https://github.com/Yagmurerol/BankLite.Api" }, { label: "Frontend", url: "https://github.com/Yagmurerol/banklite-client" }, { label: "Vulnerable Training Version", url: "https://github.com/Yagmurerol/BankLite.Api---vulnerable" }]
         },
         {
           tag: "Spring Boot & Flutter",
