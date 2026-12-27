@@ -107,11 +107,18 @@ export default function Home() {
       ],
       projects: [
         {
+          tag: "Siber Güvenlik & Yapay Zekâ",
+          title: "AI-Guard – Çevrim İçi Sınav Güvenliği",
+          desc: "Çevrim içi sınavlar için sıfır güven yaklaşımına dayalı, görüntü işleme destekli risk değerlendirme platformu. Beş kişilik ekipte Windows güvenlik ajanı, sıfır güven bileşenleri, Docker ortamı ve güvenlik testleri üzerinde çalıştım.",
+          techs: [".NET 8", "React", "Python", "PostgreSQL", "Docker"],
+          links: [{ label: "Repoyu Gör", url: "https://github.com/AI-Guard-Team/ai-guard" }]
+        },
+        {
           tag: "Android & Spring Boot",
           title: "Memory Lane – Dijital Anı Defteri",
           desc: "Anıları fotoğraf, duygu ve konumla saklayan Android uygulaması ve REST API. Zaman çizelgesi, harita, takvim ve Türkçe arama içerir; her hesap yalnızca kendi verisini görür. Dört kişilik ekiple, kod incelemesi ve CI süreciyle geliştirildi.",
           techs: ["Java", "Android", "Spring Boot", "PostgreSQL", "Flyway", "CI"],
-          links: []
+          links: [{ label: "Repoyu Gör", url: "https://github.com/software-lecture-labs/memory-lane" }]
         },
         {
           tag: "Kurumsal Web Sitesi",
@@ -232,11 +239,18 @@ export default function Home() {
       ],
       projects: [
         {
+          tag: "Cybersecurity & AI",
+          title: "AI-Guard – Online Exam Security",
+          desc: "Risk assessment platform for online exams, based on a zero-trust approach and supported by computer vision. In a team of five, I worked on the Windows security agent, zero-trust components, Docker environment and security testing.",
+          techs: [".NET 8", "React", "Python", "PostgreSQL", "Docker"],
+          links: [{ label: "View Repository", url: "https://github.com/AI-Guard-Team/ai-guard" }]
+        },
+        {
           tag: "Android & Spring Boot",
           title: "Memory Lane – Digital Memory Journal",
           desc: "Android app and REST API for keeping memories with photos, moods and locations. Includes a timeline, map, calendar and search, with each account limited to its own data. Built by a team of four using code reviews and CI.",
           techs: ["Java", "Android", "Spring Boot", "PostgreSQL", "Flyway", "CI"],
-          links: []
+          links: [{ label: "View Repository", url: "https://github.com/software-lecture-labs/memory-lane" }]
         },
         {
           tag: "Corporate Website",
