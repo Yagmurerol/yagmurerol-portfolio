@@ -6,6 +6,7 @@ import { getContent, type Lang } from "./content";
 import { CopyEmail, MobileMenu, SetLang, ThemeButton } from "./controls";
 import Projects from "./projects";
 import SectionIcon from "./section-icon";
+import TechIcon from "./tech-icon";
 
 const programIcons = { community: UsersRound, security: ShieldCheck, lock: LockKeyhole, network: Network, terminal: Terminal };
 
@@ -118,7 +119,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             {t.skillGroups.map(([name, items]) => (
               <div key={name}>
                 <h3>{name}</h3>
-                <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+                <ul>{items.map((i) => <li key={i}><TechIcon name={i} /> {i}</li>)}</ul>
               </div>
             ))}
           </div>
