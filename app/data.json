@@ -1,0 +1,598 @@
+{
+  "tr": {
+    "role": "Backend Geliştirici & Uygulama Güvenliği",
+    "about": [
+      "Doğuş Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisi olarak backend geliştirme ve uygulama güvenliği alanlarında uzmanlaşmayı hedefliyorum. Intertech, VakıfBank ve Ulutek Teknopark stajlarımda .NET, C#, SQL Server ve PostgreSQL ile katmanlı web servisleri geliştirdim.",
+      "Burp Suite ve Postman ile IDOR, SQLi ve XSS gibi güvenlik açıklarını tespit edip backend katmanında çözümledim. Akbank Gençlik Akademisi ve Cisco eğitimleriyle teorik altyapımı güçlendirdim.",
+      "Öğrenmeye ve araştırmaya tutkulu, analitik düşünmeyi seven biriyim. Teknik odağımı düzenli spor yaparak, yüzerek ve doğayla iç içe kalarak dengeliyorum. Amacım, güvenli ve yüksek performanslı mimariler inşa ederken çalıştığım ekiplere dinamik bir katkı sunmak."
+    ],
+    "contactDesc": "Backend geliştirme, staj, yazılım geliştirici pozisyonları ve proje iş birlikleri için benimle doğrudan iletişime geçebilirsiniz.",
+    "experiences": [
+      {
+        "badge": "Backend & Mobil Geliştirme",
+        "role": "Software Developer",
+        "company": "Ulutek Teknopark",
+        "date": "20/07/2026 – 01/09/2026",
+        "desc": "VetTrack projesi kapsamında veteriner klinik süreçlerini dijitalleştiren kapsamlı mobil ve backend sistem mimarisinde görev aldım.",
+        "bullets": [
+          "Spring Boot mimarisi kullanarak ölçeklenebilir ve katmanlı RESTful backend servisleri geliştirdim.",
+          "Flutter ile pet sahipleri ve klinikler için mobil öncelikli kullanıcı arayüzleri inşa ettim.",
+          "Gemini API entegrasyonu ile evcil hayvan sağlığına yönelik akıllı öneri ve analiz modülünü sisteme dahil ettim.",
+          "Firebase App Distribution ve anlık bildirim (notification) servisleriyle operasyonel süreçleri optimize ettim."
+        ]
+      },
+      {
+        "badge": "Backend & Güvenlik Stajı",
+        "role": "Software Engineer",
+        "company": "VakıfBank",
+        "date": "12/01/2026 – 06/02/2026",
+        "desc": "Lite Banka projesinde katmanlı web bankacılığı backend servisleri ve uygulama güvenliği analizleri üzerinde çalıştım.",
+        "bullets": [
+          "Angular, .NET Web API ve SQL Server teknolojileriyle katmanlı mimaride bankacılık işlemlerini geliştirdim.",
+          "Hesap yönetimi, para transferleri ve kullanıcı doğrulama süreçleri için güvenli RESTful uç noktalar oluşturdum.",
+          "Burp Suite ve Postman ile IDOR, SQL Injection ve XSS gibi 11 kritik web açığını analiz edip raporladım.",
+          "Giriş doğrulamaları (input validation) ve backend yetkilendirme kontrolleri ile tespit edilen güvenlik zafiyetlerini giderdim."
+        ]
+      },
+      {
+        "badge": "Mobil & Backend Entegrasyonu",
+        "role": "Software Engineer Intern",
+        "company": "Intertech",
+        "date": "04/08/2025 – 12/09/2025",
+        "desc": "Chatbot mobil bankacılık projesinde mobil arayüz etkileşimleri ve arka plan servis akışları üzerine geliştirmeler yaptım.",
+        "bullets": [
+          "Android mobil platformunda chatbot kullanıcı arayüzü ve diyalog akışlarını geliştirdim.",
+          "Agent Backend mimarisinde mesajlaşma kuyrukları, agent operasyonları ve servis entegrasyonlarını yürüttüm.",
+          "Python tabanlı modül tasarımları ve test odaklı geliştirme (TDD) adımlarını uyguladım."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "lite",
+        "name": "Lite Banka",
+        "subtitle": "Güvenli Web Bankacılığı",
+        "desc": "Katmanlı web bankacılığı prototipi. Burp Suite ve Postman ile IDOR, SQLi ve transfer bypass dahil 11 kritik güvenlik açığı analiz edilip backend katmanında çözüldü. Güncel sürümde iki adımlı doğrulama, HttpOnly çerezli oturum, hesap kilidi ve günlük transfer limiti bulunur.",
+        "techs": [
+          ".NET Web API",
+          "Angular",
+          "SQL Server",
+          "Burp Suite",
+          "OWASP"
+        ],
+        "areas": [
+          "security",
+          "backend",
+          "web"
+        ],
+        "links": [
+          {
+            "label": "Backend",
+            "url": "https://github.com/Yagmurerol/BankLite.Api"
+          },
+          {
+            "label": "Arayüz",
+            "url": "https://github.com/Yagmurerol/banklite-client"
+          },
+          {
+            "label": "Açıklı eğitim sürümü",
+            "url": "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
+          }
+        ]
+      },
+      {
+        "id": "aiguard",
+        "name": "AI-Guard",
+        "subtitle": "Çevrim İçi Sınav Güvenliği",
+        "desc": "Çevrim içi sınavlar için sıfır güven yaklaşımına dayalı, görüntü işleme destekli risk değerlendirme platformu. Beş kişilik ekipte Windows güvenlik ajanı, sıfır güven bileşenleri, Docker ortamı ve güvenlik testleri üzerinde çalıştım.",
+        "techs": [
+          ".NET 8",
+          "React",
+          "Python",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "areas": [
+          "security",
+          "backend",
+          "web",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/AI-Guard-Team/ai-guard"
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "name": "Memory Lane",
+        "subtitle": "Dijital Anı Defteri",
+        "desc": "Anıları fotoğraf, duygu ve konumla saklayan Android uygulaması ve REST API. Zaman çizelgesi, harita, takvim ve Türkçe arama içerir; her hesap yalnızca kendi verisini görür. Dört kişilik ekiple, kod incelemesi ve CI süreciyle geliştirildi.",
+        "techs": [
+          "Java",
+          "Android",
+          "Spring Boot",
+          "PostgreSQL",
+          "Flyway",
+          "CI"
+        ],
+        "areas": [
+          "backend",
+          "mobile"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/software-lecture-labs/memory-lane"
+          }
+        ]
+      },
+      {
+        "id": "radde",
+        "name": "Radde",
+        "subtitle": "REST API Yetki Testi Aracı",
+        "desc": "REST API'lerdeki yetki açıklarını otomatik arayan güvenlik testi aracı. Kullanıcının erişmemesi gereken kayıt ve işlemlere ulaşıp ulaşamadığını, iş akışının adımlarını da hesaba katarak denetler (OWASP BOLA ve BFLA). Ayşe Nur Kendirci ile iki kişilik ekip projesi.",
+        "techs": [
+          "Python",
+          "FastAPI",
+          "OpenAPI",
+          "pytest",
+          "React",
+          "Docker"
+        ],
+        "areas": [
+          "security",
+          "backend"
+        ],
+        "links": [],
+        "upcoming": true
+      },
+      {
+        "id": "vettrack",
+        "name": "VetTrack",
+        "subtitle": "Evcil Hayvan Sağlığı Platformu",
+        "desc": "Veteriner klinikleri ve evcil hayvan sahipleri için mobil ve web platformu. Ziyaret, tedavi ve aşı takibi, Firebase bildirimleri ve Gemini destekli bilgilendirme asistanı içerir. Ulutek stajında ekip çalışmasıyla geliştirildi.",
+        "techs": [
+          "Spring Boot",
+          "Flutter",
+          "Gemini API",
+          "Firebase",
+          "PostgreSQL"
+        ],
+        "areas": [
+          "backend",
+          "mobile",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/Yagmurerol/VetTrack"
+          }
+        ]
+      },
+      {
+        "id": "ecograb",
+        "name": "EcoGrab",
+        "subtitle": "Gıda İsrafını Azaltma Platformu",
+        "desc": "Gıda israfını önlemeye yönelik restoran ve müşteri platformu. Google Maps lokasyon entegrasyonu, arka plan rezervasyon servisleri ve Gemini AI chatbot öneri modülü barındırır.",
+        "techs": [
+          "Flutter",
+          ".NET Core",
+          "SQL Server",
+          "Google Maps",
+          "Gemini AI"
+        ],
+        "areas": [
+          "backend",
+          "mobile",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/Yagmurerol/food_waste_platform"
+          }
+        ]
+      },
+      {
+        "id": "heydou",
+        "name": "HeyDOU",
+        "subtitle": "Dijital Kampüs Asistanı",
+        "desc": "Üniversite öğrencilerinin akademik ve sosyal ihtiyaçlarını tek merkezde toplayan web tabanlı dijital asistan. Akademik takvim filtreleme, duyuru, yemekhane ve oylama servisleri içerir.",
+        "techs": [
+          "C#",
+          "ASP.NET Core MVC",
+          "Entity Framework Core",
+          "SQL Server",
+          "HTML/JS"
+        ],
+        "areas": [
+          "backend",
+          "web"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/Yagmurerol/Heydou_kamp-s"
+          }
+        ]
+      },
+      {
+        "id": "interbank",
+        "name": "interBank",
+        "subtitle": "Chatbot'lu Mobil Bankacılık",
+        "desc": "Intertech stajında ekipçe geliştirilen, sohbet asistanlı mobil bankacılık uygulaması prototipi. Projede QR ile işlem akışı, QR'ın sohbet ekranına bağlanması ve oturum yönetimi üzerinde çalıştım.",
+        "techs": [
+          "Flutter",
+          "Dart",
+          "REST API",
+          "QR"
+        ],
+        "areas": [
+          "mobile"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/Yagmurerol/interBank"
+          }
+        ]
+      },
+      {
+        "id": "asistan",
+        "name": "Mobil Asistan Agent",
+        "subtitle": "Bankacılık Asistanı",
+        "desc": "Mobil bankacılık sohbet asistanının arka planında çalışan çoklu agent sistemi. Intertech stajında ekipçe geliştirildi; agent yapısı, yönlendirme ve prompt tasarımı üzerinde çalıştım.",
+        "techs": [
+          "Python",
+          "FastAPI",
+          "LangGraph",
+          "MCP"
+        ],
+        "areas": [
+          "backend",
+          "ai"
+        ],
+        "links": []
+      },
+      {
+        "id": "lojistik",
+        "name": "Lojistik Firması Web Sitesi",
+        "subtitle": "",
+        "desc": "Uluslararası taşımacılık yapan bir firma için dört dilli kurumsal site. Palet yerleşim hesabı, güzergâh haritası, sefer planlayıcı ve WhatsApp'a hazır mesaj gönderen teklif formu içerir.",
+        "techs": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Node.js",
+          "Playwright"
+        ],
+        "areas": [
+          "web"
+        ],
+        "links": []
+      },
+      {
+        "id": "sinema",
+        "name": "Sinema Rezervasyon Sistemi",
+        "subtitle": "",
+        "desc": "Film ve seans yönetimi, koltuk seçimi ve rezervasyon takibi yapan masaüstü uygulaması. Müşteri ve yönetici için ayrı ekranlar içerir.",
+        "techs": [
+          "C#",
+          "Windows Forms",
+          ".NET Framework"
+        ],
+        "areas": [
+          "desktop"
+        ],
+        "links": [
+          {
+            "label": "Repoyu gör",
+            "url": "https://github.com/Yagmurerol/Algoritma-Analizi"
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "role": "Backend Developer & Application Security",
+    "about": [
+      "As a senior Software Engineering student at Doğuş University, I specialize in backend development and application security. During my internships at Intertech, VakıfBank, and Ulutek Teknopark, I developed layered web services using .NET, C#, SQL Server, and PostgreSQL.",
+      "Using Burp Suite and Postman, I identified and resolved critical vulnerabilities including IDOR, SQL Injection, and XSS at the backend architecture level. I reinforced my foundational knowledge through Akbank Youth Academy and Cisco programs.",
+      "Passionate about continuous learning and analytical problem solving. I maintain a balanced lifestyle through swimming, sports, and nature. My goal is to build secure, robust, and high-performance architectures while contributing dynamically to engineering teams."
+    ],
+    "contactDesc": "Feel free to reach out for backend development opportunities, internships, software engineer roles, or project collaborations.",
+    "experiences": [
+      {
+        "badge": "Backend & Mobile Engineering",
+        "role": "Software Developer",
+        "company": "Ulutek Teknopark",
+        "date": "20/07/2026 – 01/09/2026",
+        "desc": "Contributed to VetTrack, an end-to-end pet healthcare and clinic workflow digital management platform.",
+        "bullets": [
+          "Designed and implemented scalable, layered RESTful backend microservices with Spring Boot.",
+          "Constructed mobile-first user interfaces for pet owners and veterinarians using Flutter.",
+          "Integrated Gemini API to deliver AI-powered health recommendations and automated insights.",
+          "Optimized clinic notifications and distribution processes using Firebase App Distribution."
+        ]
+      },
+      {
+        "badge": "Backend & AppSec Intern",
+        "role": "Software Engineer",
+        "company": "VakıfBank",
+        "date": "12/01/2026 – 06/02/2026",
+        "desc": "Engineered web banking services and conducted application penetration testing within Lite Banka.",
+        "bullets": [
+          "Developed core banking modules with Angular, .NET Web API, and Microsoft SQL Server.",
+          "Implemented secure RESTful endpoints for account management, transfers, and authentication.",
+          "Discovered and documented 11 critical web vulnerabilities including IDOR, SQLi, and XSS using Burp Suite and Postman.",
+          "Remediated security issues via strict input validation and backend authorization controls."
+        ]
+      },
+      {
+        "badge": "Mobile & Backend Intern",
+        "role": "Software Engineer Intern",
+        "company": "Intertech",
+        "date": "04/08/2025 – 12/09/2025",
+        "desc": "Worked on conversational banking assistant interface and backend integration workflows.",
+        "bullets": [
+          "Enhanced mobile chatbot interface and interaction flows on Android.",
+          "Constructed message routing queues, agent operations, and backend microservices.",
+          "Applied Python module design and Test-Driven Development (TDD) best practices."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "lite",
+        "name": "Lite Banka",
+        "subtitle": "Secure Web Banking",
+        "desc": "Layered web banking prototype. 11 critical vulnerabilities, including IDOR, SQLi and transfer bypass, were analysed with Burp Suite and Postman and fixed in the backend. The current version has two-factor authentication, HttpOnly cookie sessions, account lockout and daily transfer limits.",
+        "techs": [
+          ".NET Web API",
+          "Angular",
+          "SQL Server",
+          "Burp Suite",
+          "OWASP"
+        ],
+        "areas": [
+          "security",
+          "backend",
+          "web"
+        ],
+        "links": [
+          {
+            "label": "Backend",
+            "url": "https://github.com/Yagmurerol/BankLite.Api"
+          },
+          {
+            "label": "Frontend",
+            "url": "https://github.com/Yagmurerol/banklite-client"
+          },
+          {
+            "label": "Vulnerable training version",
+            "url": "https://github.com/Yagmurerol/BankLite.Api---vulnerable"
+          }
+        ]
+      },
+      {
+        "id": "aiguard",
+        "name": "AI-Guard",
+        "subtitle": "Online Exam Security",
+        "desc": "Risk assessment platform for online exams, based on a zero-trust approach and supported by computer vision. In a team of five, I worked on the Windows security agent, zero-trust components, Docker environment and security testing.",
+        "techs": [
+          ".NET 8",
+          "React",
+          "Python",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "areas": [
+          "security",
+          "backend",
+          "web",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/AI-Guard-Team/ai-guard"
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "name": "Memory Lane",
+        "subtitle": "Digital Memory Journal",
+        "desc": "Android app and REST API for keeping memories with photos, moods and locations. Includes a timeline, map, calendar and search, with each account limited to its own data. Built by a team of four using code reviews and CI.",
+        "techs": [
+          "Java",
+          "Android",
+          "Spring Boot",
+          "PostgreSQL",
+          "Flyway",
+          "CI"
+        ],
+        "areas": [
+          "backend",
+          "mobile"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/software-lecture-labs/memory-lane"
+          }
+        ]
+      },
+      {
+        "id": "radde",
+        "name": "Radde",
+        "subtitle": "REST API Authorization Testing Tool",
+        "desc": "Security testing tool that automatically looks for authorization flaws in REST APIs. It checks whether users can reach records and actions they should not, taking workflow steps into account (OWASP BOLA and BFLA). A two-person project with Ayşe Nur Kendirci.",
+        "techs": [
+          "Python",
+          "FastAPI",
+          "OpenAPI",
+          "pytest",
+          "React",
+          "Docker"
+        ],
+        "areas": [
+          "security",
+          "backend"
+        ],
+        "links": [],
+        "upcoming": true
+      },
+      {
+        "id": "vettrack",
+        "name": "VetTrack",
+        "subtitle": "Pet Health Management",
+        "desc": "Mobile and web platform for veterinary clinics and pet owners. Covers visit, treatment and vaccination tracking, Firebase notifications and a Gemini-based information assistant. Built as a team during the Ulutek internship.",
+        "techs": [
+          "Spring Boot",
+          "Flutter",
+          "Gemini API",
+          "Firebase",
+          "PostgreSQL"
+        ],
+        "areas": [
+          "backend",
+          "mobile",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/Yagmurerol/VetTrack"
+          }
+        ]
+      },
+      {
+        "id": "ecograb",
+        "name": "EcoGrab",
+        "subtitle": "Food Waste Reduction Platform",
+        "desc": "Food waste reduction platform connecting restaurants with consumers. Features Google Maps location discovery, background reservation tasks, and a Gemini AI chatbot.",
+        "techs": [
+          "Flutter",
+          ".NET Core",
+          "SQL Server",
+          "Google Maps",
+          "Gemini AI"
+        ],
+        "areas": [
+          "backend",
+          "mobile",
+          "ai"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/Yagmurerol/food_waste_platform"
+          }
+        ]
+      },
+      {
+        "id": "heydou",
+        "name": "HeyDOU",
+        "subtitle": "School Campus Website",
+        "desc": "Web-based campus digital assistant centralizing academic calendar filtering, announcements, cafeteria schedules, and student voting modules.",
+        "techs": [
+          "C#",
+          "ASP.NET Core MVC",
+          "Entity Framework Core",
+          "SQL Server",
+          "HTML/JS"
+        ],
+        "areas": [
+          "backend",
+          "web"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/Yagmurerol/Heydou_kamp-s"
+          }
+        ]
+      },
+      {
+        "id": "interbank",
+        "name": "interBank",
+        "subtitle": "Mobile Banking with Chatbot",
+        "desc": "Mobile banking app prototype with a chat assistant, built as a team during the Intertech internship. I worked on the QR transaction flow, its integration with the chat screen, and session management.",
+        "techs": [
+          "Flutter",
+          "Dart",
+          "REST API",
+          "QR"
+        ],
+        "areas": [
+          "mobile"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/Yagmurerol/interBank"
+          }
+        ]
+      },
+      {
+        "id": "asistan",
+        "name": "Mobile Assistant Agent",
+        "subtitle": "Banking Assistant",
+        "desc": "Multi-agent system behind a mobile banking chat assistant. Built as a team during the Intertech internship; I worked on the agent structure, routing and prompt design.",
+        "techs": [
+          "Python",
+          "FastAPI",
+          "LangGraph",
+          "MCP"
+        ],
+        "areas": [
+          "backend",
+          "ai"
+        ],
+        "links": []
+      },
+      {
+        "id": "lojistik",
+        "name": "Logistics Company Website",
+        "subtitle": "",
+        "desc": "Corporate site in four languages for an international freight company. Features a pallet space calculator, route map, departure planner and a quote form that prepares a WhatsApp message.",
+        "techs": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "Node.js",
+          "Playwright"
+        ],
+        "areas": [
+          "web"
+        ],
+        "links": []
+      },
+      {
+        "id": "sinema",
+        "name": "Cinema Reservation System",
+        "subtitle": "",
+        "desc": "Desktop application for managing movies and screenings, choosing seats and tracking reservations, with separate customer and admin screens.",
+        "techs": [
+          "C#",
+          "Windows Forms",
+          ".NET Framework"
+        ],
+        "areas": [
+          "desktop"
+        ],
+        "links": [
+          {
+            "label": "View repository",
+            "url": "https://github.com/Yagmurerol/Algoritma-Analizi"
+          }
+        ]
+      }
+    ]
+  }
+}

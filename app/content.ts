@@ -1,0 +1,168 @@
+import data from "./data.json";
+
+export type Lang = "tr" | "en";
+export type Area = "security" | "backend" | "mobile" | "web" | "ai";
+export type Project = {
+  id: string;
+  name: string;
+  subtitle: string;
+  desc: string;
+  techs: string[];
+  areas: string[];
+  links: { label: string; url: string }[];
+  upcoming?: boolean;
+};
+
+const ui = {
+  tr: {
+    nav: [
+      ["#projects", "Projeler"],
+      ["#experience", "Deneyim"],
+      ["#skills", "Teknolojiler"],
+      ["#about", "Hakkımda"],
+      ["#contact", "İletişim"],
+    ],
+    skip: "İçeriğe geç",
+    menu: "Menü",
+    theme: "Açık veya koyu temaya geç",
+    otherLang: "English",
+    hello: "Merhaba, ben",
+    intro:
+      "Backend servisleri geliştiriyorum, sonra onları bir saldırgan gibi deneyip bulduğum açıkları kapatıyorum. Doğuş Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim.",
+    seeProjects: "Projeleri gör",
+    contactMe: "İletişime geç",
+    photoAlt: "Yağmur Erol'un portre fotoğrafı",
+    projects: "Projeler",
+    projectsLead: "Staj, ekip ve kişisel projelerim.",
+    filterLabel: "Projeleri alana göre filtrele",
+    areas: { all: "Hepsi", security: "Güvenlik", backend: "Backend", mobile: "Mobil", web: "Web", ai: "Yapay zekâ" },
+    count: (n: number) => `${n} proje gösteriliyor`,
+    privateRepo: "Kaynak kodu gizli",
+    upcoming: "Yakında",
+    aiAlt: "AI-Guard inceleme paneli: oturumlar, risk puanları ve kararlar",
+    memoryAlt: ["Memory Lane anı listesi", "Memory Lane anı detayı", "Memory Lane anı haritası"],
+    experience: "Deneyim",
+    education: "Eğitim ve sertifikalar",
+    skills: "Teknolojiler",
+    about: "Hakkımda",
+    contact: "İletişim",
+    copy: "E-postayı kopyala",
+    copied: "Kopyalandı",
+    copyFailed: "Kopyalanamadı, adresi elle seç",
+    toTop: "Başa dön",
+  },
+  en: {
+    nav: [
+      ["#projects", "Projects"],
+      ["#experience", "Experience"],
+      ["#skills", "Technologies"],
+      ["#about", "About"],
+      ["#contact", "Contact"],
+    ],
+    skip: "Skip to content",
+    menu: "Menu",
+    theme: "Switch between light and dark theme",
+    otherLang: "Türkçe",
+    hello: "Hello, I'm",
+    intro:
+      "I build backend services, then test them the way an attacker would and fix what I find. I am a senior Software Engineering student at Doğuş University.",
+    seeProjects: "View projects",
+    contactMe: "Contact me",
+    photoAlt: "Portrait photo of Yağmur Erol",
+    projects: "Projects",
+    projectsLead: "Internship, team and personal projects.",
+    filterLabel: "Filter projects by area",
+    areas: { all: "All", security: "Security", backend: "Backend", mobile: "Mobile", web: "Web", ai: "AI" },
+    count: (n: number) => `Showing ${n} project${n === 1 ? "" : "s"}`,
+    privateRepo: "Private source code",
+    upcoming: "Coming soon",
+    aiAlt: "AI-Guard review panel with sessions, risk scores and decisions",
+    memoryAlt: ["Memory Lane list of memories", "Memory Lane memory detail", "Memory Lane map of memories"],
+    experience: "Experience",
+    education: "Education and certifications",
+    skills: "Technologies",
+    about: "About me",
+    contact: "Contact",
+    copy: "Copy email",
+    copied: "Copied",
+    copyFailed: "Could not copy, select the address instead",
+    toTop: "Back to top",
+  },
+};
+
+export const demoText = {
+  tr: {
+    title: "Adresteki numarayı değiştir",
+    lead: "Elif olarak giriş yaptın, hesabın 1042. Başka bir numara seç ve sunucunun ne yaptığına bak. Bu açığın adı IDOR; Lite Banka'da bulup kapattığım açıklardan biri.",
+    pick: "İstenen hesap",
+    own: "senin",
+    toggle: "Sunucuda yetki kontrolü",
+    on: "Açık",
+    off: "Kapalı",
+    request: "İstek",
+    response: "Yanıt",
+    owner: "Hesap sahibi",
+    balance: "Bakiye",
+    denied: "Bu hesabı görme yetkin yok.",
+    explainOwn: "Kendi hesabını görüyorsun. Buraya kadar sorun yok.",
+    explainLeak: "Açık bulundu: sunucu hesabın kime ait olduğuna bakmadı, başkasının bakiyesi göründü.",
+    explainSafe: "Açık kapandı: sunucu hesabın sana ait olmadığını gördü ve isteği reddetti.",
+    note: "Bu bir simülasyon, hesaplar ve kişiler uydurma.",
+  },
+  en: {
+    title: "Change the number in the address",
+    lead: "You are signed in as Elif and your account is 1042. Pick another number and watch what the server does. This flaw is called IDOR, one of those I found and fixed in Lite Banka.",
+    pick: "Requested account",
+    own: "yours",
+    toggle: "Server-side access check",
+    on: "On",
+    off: "Off",
+    request: "Request",
+    response: "Response",
+    owner: "Account holder",
+    balance: "Balance",
+    denied: "You are not allowed to view this account.",
+    explainOwn: "You are looking at your own account. Nothing wrong so far.",
+    explainLeak: "Flaw found: the server never checked who owns the account, so someone else's balance leaked.",
+    explainSafe: "Flaw closed: the server saw that the account is not yours and refused the request.",
+    note: "This is a simulation. The accounts and people are made up.",
+  },
+};
+
+const skills = {
+  tr: [
+    ["Uygulama güvenliği", ["Burp Suite", "OWASP Top 10", "IDOR / SQLi / XSS analizi", "Postman API testi", "Girdi doğrulama", "Ağ savunması", "Tehdit analizi", "SOC / SIEM temelleri"]],
+    ["Backend", ["C#", ".NET Web API", ".NET Core", "Java", "Spring Boot", "Spring MVC", "Spring Data", "Spring Security", "Python", "C", "C++", "RESTful API", "Mikroservis mimarisi"]],
+    ["Veritabanı, bulut ve araçlar", ["SQL Server", "PostgreSQL", "Firebase", "Gemini API", "Google Maps API", "Git ve GitHub", "Linux", "Docker / Kubernetes temelleri", "Sentry"]],
+    ["Mobil ve arayüz", ["Flutter", "Dart", "Android (Java / Kotlin)", "React Native", "Angular", "TypeScript", "JavaScript", "HTML ve CSS", "Tailwind CSS", "Figma"]],
+  ],
+  en: [
+    ["Application security", ["Burp Suite", "OWASP Top 10", "IDOR / SQLi / XSS analysis", "Postman API testing", "Input validation", "Network defense", "Threat analysis", "SOC / SIEM fundamentals"]],
+    ["Backend", ["C#", ".NET Web API", ".NET Core", "Java", "Spring Boot", "Spring MVC", "Spring Data", "Spring Security", "Python", "C", "C++", "RESTful APIs", "Microservices architecture"]],
+    ["Databases, cloud and tools", ["SQL Server", "PostgreSQL", "Firebase", "Gemini API", "Google Maps API", "Git and GitHub", "Linux", "Docker / Kubernetes basics", "Sentry"]],
+    ["Mobile and frontend", ["Flutter", "Dart", "Android (Java / Kotlin)", "React Native", "Angular", "TypeScript", "JavaScript", "HTML and CSS", "Tailwind CSS", "Figma"]],
+  ],
+} as Record<Lang, [string, string[]][]>;
+
+const education = {
+  tr: [
+    ["Doğuş Üniversitesi", "Yazılım Mühendisliği, 2023 – devam ediyor"],
+    ["Akbank Gençlik Akademisi", "Siber Güvenlik Analisti eğitimi, 2026"],
+    ["CyberRise Women 2026", "Siber güvenlik eğitimi"],
+    ["Cisco Networking Academy", "Ağ teknisyenliği ve siber güvenlik"],
+    ["SGA2 ve Linux Unhatched", "Linux temelleri, 2026"],
+  ],
+  en: [
+    ["Doğuş University", "Software Engineering, 2023 – present"],
+    ["Akbank Youth Academy", "Cybersecurity Analyst Trainee, 2026"],
+    ["CyberRise Women 2026", "Cybersecurity training"],
+    ["Cisco Networking Academy", "Network Technician and CyberSec"],
+    ["SGA2 and Linux Unhatched", "Linux fundamentals, 2026"],
+  ],
+} as Record<Lang, [string, string][]>;
+
+export function getContent(lang: Lang) {
+  const { about: aboutText, role, contactDesc, experiences, projects } = data[lang];
+  return {
+    ...ui[lang], aboutText, role, contactDesc, experiences, projectList: projects as Project[], skillGroups: skills[lang], educationList: education[lang] };
+}

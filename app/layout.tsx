@@ -1,39 +1,24 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/playfair-display";
+import "@fontsource/cinzel-decorative/700.css";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yagmurerol-portfolio.vercel.app"),
-  title: "Yağmur Erol | Backend Geliştirici & Uygulama Güvenliği",
-  description:
-    "Yazılım mühendisliği öğrencisi Yağmur Erol'un projeleri, staj deneyimleri ve iletişim bilgileri.",
-  openGraph: {
-    title: "Yağmur Erol | Backend Geliştirici & Uygulama Güvenliği",
-    description: "Projelerim, staj deneyimlerim ve iletişim bilgilerim.",
-    url: "/",
-    locale: "tr_TR",
-    type: "website",
-    images: ["/profile.jpg"],
-  },
 };
+
+export const viewport: Viewport = { colorScheme: "light dark" };
+
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="tr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
