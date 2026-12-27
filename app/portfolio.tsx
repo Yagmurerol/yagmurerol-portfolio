@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Download, Mail } from "lucide-react";
+import { Download, GraduationCap, Languages, Mail, MapPin } from "lucide-react";
 import AccessDemo from "./access-demo";
 import { getContent, type Lang } from "./content";
 import { CopyEmail, MobileMenu, SetLang, ThemeButton } from "./controls";
@@ -84,16 +84,41 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <AccessDemo lang={lang} />
+        <section id="about" className="wrap section about">
+          <div className="about-text">
+            <h2>{t.about}</h2>
+            {t.aboutText.map((p) => <p key={p}>{p}</p>)}
+          </div>
+          <div className="facts">
+            <svg className="string" viewBox="0 0 200 46" aria-hidden="true"><path d="M100 6 28 46M100 6l72 40" /><circle cx="100" cy="6" r="5" /></svg>
+            <dl>
+              <div>
+                <dt><GraduationCap size={20} aria-hidden="true" /> {t.facts.education}</dt>
+                <dd><strong>{t.facts.school}</strong>{t.facts.degree}</dd>
+              </div>
+              <div>
+                <dt><MapPin size={20} aria-hidden="true" /> {t.facts.location}</dt>
+                <dd><strong>{t.facts.city}</strong>{t.facts.country}</dd>
+              </div>
+              <div>
+                <dt><Languages size={20} aria-hidden="true" /> {t.facts.languages}</dt>
+                <dd>{t.facts.languageList.map(([name, level]) => <span key={name}><strong>{name}</strong>{level}</span>)}</dd>
+              </div>
+            </dl>
+            <p className="open-to">{t.facts.openTo}</p>
+          </div>
+        </section>
 
-        <section id="projects" className="gallery"><div className="wrap section">
-          <h2>{t.projects}</h2>
-          <p className="lead">{t.projectsLead}</p>
-          <Projects
-            projects={t.projectList}
-            labels={{ filterLabel: t.filterLabel, areas: t.areas, privateRepo: t.privateRepo, upcoming: t.upcoming }}
-            counts={Array.from({ length: t.projectList.length + 1 }, (_, n) => t.count(n))}
-          />
+        <section id="skills" className="gallery"><div className="wrap section">
+          <h2>{t.skills}</h2>
+          <div className="skills">
+            {t.skillGroups.map(([name, items]) => (
+              <div key={name}>
+                <h3>{name}</h3>
+                <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
         </div></section>
 
         <section id="experience">
@@ -121,22 +146,18 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="skills" className="gallery"><div className="wrap section">
-          <h2>{t.skills}</h2>
-          <div className="skills">
-            {t.skillGroups.map(([name, items]) => (
-              <div key={name}>
-                <h3>{name}</h3>
-                <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+        <AccessDemo lang={lang} />
+
+        <section id="projects" className="gallery"><div className="wrap section">
+          <h2>{t.projects}</h2>
+          <p className="lead">{t.projectsLead}</p>
+          <Projects
+            projects={t.projectList}
+            labels={{ filterLabel: t.filterLabel, areas: t.areas, privateRepo: t.privateRepo, upcoming: t.upcoming }}
+            counts={Array.from({ length: t.projectList.length + 1 }, (_, n) => t.count(n))}
+          />
         </div></section>
 
-        <section id="about" className="wrap section about">
-          <h2>{t.about}</h2>
-          <div>{t.aboutText.map((p) => <p key={p}>{p}</p>)}</div>
-        </section>
       </main>
 
       <footer id="contact" className="contact">
