@@ -136,14 +136,15 @@
         "id": "radde",
         "name": "Radde",
         "subtitle": "REST API Yetki Testi Aracı",
-        "desc": "REST API'lerdeki yetki açıklarını otomatik arayan güvenlik testi aracı. Kullanıcının erişmemesi gereken kayıt ve işlemlere ulaşıp ulaşamadığını, iş akışının adımlarını da hesaba katarak denetler (OWASP BOLA ve BFLA). Ayşe Nur Kendirci ile iki kişilik ekip projesi.",
+        "desc": "REST API'lerdeki yetki açıklarını (OWASP BOLA ve BFLA) otomatik arayan güvenlik testi aracı. Ayşe Nur Kendirci ile iki kişilik ekipte tarama motorunun çekirdeğini, açıkları bilerek bırakılmış demo API'yi ve React panelini geliştirdim. Docker imajını ve GitHub Actions'ta çalışan güvenlik kapısını kurdum, aracın doğruluğunu demo API ve VAmPI üzerinde ölçtüm.",
         "techs": [
           "Python",
           "FastAPI",
           "OpenAPI",
           "pytest",
           "React",
-          "Docker"
+          "Docker",
+          "GitHub Actions"
         ],
         "areas": [
           "security",
@@ -445,14 +446,15 @@
         "id": "radde",
         "name": "Radde",
         "subtitle": "REST API Authorization Testing Tool",
-        "desc": "Security testing tool that automatically looks for authorization flaws in REST APIs. It checks whether users can reach records and actions they should not, taking workflow steps into account (OWASP BOLA and BFLA). A two-person project with Ayşe Nur Kendirci.",
+        "desc": "Security testing tool that automatically looks for authorization flaws (OWASP BOLA and BFLA) in REST APIs. In a two-person team with Ayşe Nur Kendirci, I built the core of the scanning engine, an intentionally vulnerable demo API and the React dashboard. I also set up the Docker image and the GitHub Actions security gate, and measured the tool's accuracy on the demo API and VAmPI.",
         "techs": [
           "Python",
           "FastAPI",
           "OpenAPI",
           "pytest",
           "React",
-          "Docker"
+          "Docker",
+          "GitHub Actions"
         ],
         "areas": [
           "security",
